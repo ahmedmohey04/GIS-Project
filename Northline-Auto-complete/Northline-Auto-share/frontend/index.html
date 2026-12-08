@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    // Django serves the storefront and API together. Local files cannot use /api.
+    if (location.protocol === 'file:') {
+      location.replace('http://127.0.0.1:8000/' + location.hash);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Browse sample Northline Auto listings with prices shown in Egyptian pounds.">
+  <title>Northline Auto — Find your next story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js?v=20261124-photos" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="gis-tracking.js?v=20261124-eta"></script>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>Good cars. Good people. No guesswork.</span>
+    <a href="#how-it-works">See how it works <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Northline Auto home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">northline<span>auto</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#inventory">Browse cars</a>
+      <a href="#how-it-works">Our approach</a>
+      <a href="#why-northline">Why Northline</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-button" id="cart-toggle" type="button" aria-label="Open cart, 0 cars">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.4l2.1-8H6.2"></path><circle cx="9.5" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg>
+        Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <a class="header-cta" href="#inventory">Find your car <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A better way to buy pre-owned</p>
+        <h1 id="hero-title">Your next car<br>has a <em>good story.</em></h1>
+        <p class="hero-intro">Thoughtfully picked cars, straight-up prices, and people who make the whole thing feel easy.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#inventory">Explore the cars <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#how-it-works">How buying works <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+          <div><strong>A little less dealership.</strong><small>A lot more peace of mind.</small></div>
+        </div>
+      </div>
+      <div class="hero-visual" id="hero-carousel" role="group" aria-roledescription="carousel" aria-label="Featured car photos">
+        <div class="hero-slides" aria-live="off">
+          <img class="hero-slide is-active" data-hero-slide src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="A polished car ready for the road" fetchpriority="high" aria-hidden="false">
+          <img class="hero-slide" data-hero-slide src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="A white SUV on an open country road" aria-hidden="true">
+          <img class="hero-slide" data-hero-slide src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="A blue sedan ready for a city drive" aria-hidden="true">
+        </div>
+        <div class="hero-image-shade"></div>
+        <div class="hero-sticker"><span class="sticker-icon" aria-hidden="true">✳</span><span>Picked with care.<br><strong>Priced with honesty.</strong></span></div>
+        <div class="hero-carousel-controls" aria-label="Photo controls">
+          <button class="carousel-arrow" type="button" data-hero-prev aria-label="Previous photo">‹</button>
+          <div class="hero-carousel-dots" role="group" aria-label="Choose a photo">
+            <button class="hero-dot is-active" type="button" data-hero-go="0" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button class="hero-dot" type="button" data-hero-go="1" aria-label="Show photo 2" aria-pressed="false"></button>
+            <button class="hero-dot" type="button" data-hero-go="2" aria-label="Show photo 3" aria-pressed="false"></button>
+          </div>
+          <button class="carousel-arrow" type="button" data-hero-next aria-label="Next photo">›</button>
+          <button class="carousel-toggle" id="hero-carousel-toggle" type="button" aria-label="Pause photo slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+        <div class="photo-caption"><span class="caption-line"></span> GOOD THINGS ARE AHEAD</div>
+      </div>
+      <a class="scroll-cue" href="#inventory" aria-label="Scroll to car inventory"><span>↓</span></a>
+    </section>
+
+    <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> THE GOOD ONES</p>
+          <h2 id="inventory-title">Cars with <em>character.</em></h2>
+        </div>
+        <p class="section-aside">Sample cars, all shown in EGP.<br>Swap in your verified inventory.</p>
+      </div>
+
+      <div class="inventory-toolbar" aria-label="Filter inventory">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span class="visually-hidden">Search by make or model</span>
+          <input id="search-input" type="search" placeholder="Try “Toyota” or “SUV”" autocomplete="off">
+        </label>
+        <label class="select-wrap">
+          <span class="visually-hidden">Body style</span>
+          <select id="body-filter"><option value="all">All body styles</option></select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+        <label class="select-wrap">
+          <span class="visually-hidden">Maximum price</span>
+          <select id="price-filter">
+            <option value="all">Any price</option>
+            <option value="1500000">Up to EGP 1,500,000</option>
+            <option value="1800000">Up to EGP 1,800,000</option>
+            <option value="2000000">Up to EGP 2,000,000</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+        <label class="select-wrap sort-wrap">
+          <span class="visually-hidden">Sort cars</span>
+          <select id="sort-filter">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="year-new">Newest year</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+      </div>
+
+      <div class="results-row">
+        <p id="results-count" aria-live="polite">A few good finds</p>
+        <button class="favorites-toggle" id="favorites-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved cars <span class="saved-count" id="saved-count">0</span></button>
+      </div>
+
+      <div class="car-grid" id="car-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>No cars found just yet.</h3>
+        <p>Try a different search or clear a filter to see more.</p>
+        <button class="button button-dark" id="clear-filters" type="button">Clear filters</button>
+      </div>
+      <p class="inventory-note" id="inventory-note">Sample EGP prices are converted and rounded; replace them with verified local prices.</p>
+    </section>
+
+    <section class="promise-section" id="why-northline" aria-labelledby="promise-title">
+      <div class="promise-intro">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> THE NORTHLINE DIFFERENCE</p>
+        <h2 id="promise-title">Buying a car can feel <em>this good.</em></h2>
+        <p>We sweat the details, so you can just enjoy the drive.</p>
+        <a class="button button-light" href="#inventory">Meet your next car <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="promise-list">
+        <article class="promise-item"><span class="promise-number">01</span><div><h3>Good cars, no question.</h3><p>Each one is checked out properly before it ever makes the list.</p></div><span class="promise-symbol" aria-hidden="true">✳</span></article>
+        <article class="promise-item"><span class="promise-number">02</span><div><h3>What you see is what you pay.</h3><p>Clear, upfront pricing. No awkward surprises at the finish line.</p></div><span class="promise-symbol" aria-hidden="true">↗</span></article>
+        <article class="promise-item"><span class="promise-number">03</span><div><h3>Real humans, here to help.</h3><p>Questions are welcome. Pressure isn't part of the deal.</p></div><span class="promise-symbol" aria-hidden="true">♡</span></article>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how-it-works" aria-labelledby="steps-title">
+      <div class="section-heading steps-heading">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> NICE AND SIMPLE</p><h2 id="steps-title">Three steps to <em>let's go.</em></h2></div>
+        <p class="section-aside">From first look to first drive,<br>we keep it refreshingly human.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><span class="step-icon" aria-hidden="true">⌕</span><h3>Find your feeling.</h3><p>Browse the good stuff and save the cars that catch your eye.</p></article>
+        <article class="step-card"><span class="step-number">02</span><span class="step-icon" aria-hidden="true">↗</span><h3>Take a closer look.</h3><p>Get the details, ask your questions, and come see it for yourself.</p></article>
+        <article class="step-card"><span class="step-number">03</span><span class="step-icon" aria-hidden="true">→</span><h3>Make it yours.</h3><p>When it feels right, we'll help with the rest. Easy as that.</p></article>
+      </div>
+    </section>
+
+    <section class="closing-banner" aria-label="Start browsing cars">
+      <div class="closing-mark" aria-hidden="true">✳</div>
+      <div><p class="eyebrow eyebrow-light">THE GOOD PART STARTS HERE</p><h2>Ready for a little <em>more road?</em></h2></div>
+      <a class="button button-light" href="#inventory">Find your car <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="steps-section" id="store" aria-labelledby="store-title">
+      <p class="eyebrow">VISIT US</p>
+      <h2 id="store-title">Find our <em>store.</em></h2>
+      <p>Northline Auto · 30.0337540, 31.4556159</p>
+      <div id="store-map" class="gis-map" aria-label="Northline Auto store location map"></div><p id="store-map-status" role="status"></p>
+      <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.0337540,31.4556159" target="_blank" rel="noopener noreferrer">Get directions to the store ↗</a>
+    </section>
+    <section class="steps-section" id="tracking" aria-labelledby="tracking-title">
+      <p class="eyebrow">YOUR JOURNEY</p><h2 id="tracking-title">Track your <em>order.</em></h2>
+      <p>Enter the private tracking code or tracking link from your order confirmation, not the NL order number. Locations are updated by staff; this is not automatic GPS tracking. Keep it safe: anyone with this code can view the delivery journey.</p>
+      <form id="tracking-form" class="checkout-form"><label class="field">Tracking code<input id="tracking-code" required autocomplete="off" placeholder="Paste your tracking code"></label><button class="button button-dark">Track order</button></form>
+      <p id="tracking-message" role="status" aria-live="polite"></p>
+      <div id="tracking-result" hidden><p id="tracking-summary"></p><p id="tracking-eta" role="status" aria-live="polite"></p><div id="tracking-map" class="gis-map" aria-label="Order journey map"></div><p id="tracking-map-status" role="status"></p><p>Orange dashed line: store to delivery point. Blue line: recorded journey between updates. These are straight-line connections, not road routes.</p><ol id="tracking-events"></ol></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#top" aria-label="Northline Auto, back to top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">northline<span>auto</span></span></a>
+    <p>Good cars for wherever you're going.</p>
+    <a href="#store">Store location</a> <a href="#tracking">Track order</a>
+    <a class="back-top" href="#top">Back to top ↑</a>
+    <small>© <span id="current-year"></span> Northline Auto · A sample dealership website · <a href="/admin/">Staff login</a></small>
+  </footer>
+
+  <dialog class="car-dialog" id="car-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close car details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog class="car-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <button class="dialog-close" id="cart-close" type="button" aria-label="Close cart">×</button>
+    <div class="dialog-details">
+      <div id="cart-main">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR CART</p>
+        <h2 id="cart-title">Ready to <em>order?</em></h2>
+        <ul class="cart-list" id="cart-items"></ul>
+        <p class="cart-empty" id="cart-empty" hidden>Your cart is empty. Browse the cars and tap “Add to cart”.</p>
+        <div class="cart-total" id="cart-total-row"><span>Total</span><strong id="cart-total"></strong></div>
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <label class="field">Full name
+            <input name="customer_name" type="text" autocomplete="name" maxlength="120" required>
+          </label>
+          <div class="field-row">
+            <label class="field">Phone
+              <input name="phone" type="tel" autocomplete="tel" placeholder="01x xxxx xxxx" maxlength="30" required>
+            </label>
+            <label class="field">Email (optional)
+              <input name="email" type="email" autocomplete="email" maxlength="254">
+            </label>
+          </div>
+          <label class="field">Notes (optional)
+            <textarea name="notes" maxlength="1000" placeholder="Best time to call, questions, test drive…"></textarea>
+          </label>
+          <label class="field">Delivery address (optional)<input name="delivery_address" maxlength="300" autocomplete="street-address"></label>
+          <p>Choose a delivery point on the map, enter coordinates, or use your location. The orange dashed line connects the store to your delivery point directly; it is not a road route.</p>
+          <div id="delivery-map" class="gis-map" aria-label="Choose delivery location"></div><p id="delivery-map-status" role="status"></p>
+          <div class="field-row"><label class="field">Latitude<input name="delivery_latitude" type="number" min="-90" max="90" step="any"></label><label class="field">Longitude<input name="delivery_longitude" type="number" min="-180" max="180" step="any"></label></div>
+          <button type="button" id="use-location" class="text-link">Use my location</button><button type="button" id="clear-location" class="text-link">Clear location</button><p id="location-message" role="status"></p>
+          <p class="form-error" id="checkout-error" role="alert" hidden></p>
+          <button class="button button-dark" id="checkout-submit" type="submit">Place order <span aria-hidden="true">↗</span></button>
+          <p class="dialog-demo-note">Placing an order sends a request to our team. We’ll call to confirm availability and arrange payment — nothing is charged online.</p>
+        </form>
+      </div>
+      <div id="cart-success" hidden>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ORDER RECEIVED</p>
+        <h2>Thank <em>you!</em></h2>
+        <p class="dialog-copy" id="cart-success-text"></p>
+        <p id="order-tracking-confirmation"></p><a href="#tracking" class="text-link" data-close-cart>Track this order ↗</a><br><button class="button button-dark" type="button" data-close-cart>Keep browsing <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
