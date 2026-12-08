@@ -10,6 +10,13 @@ python manage.py migrate
 python manage.py seed_cars          # loads the 6 demo cars (optional)
 python manage.py createsuperuser    # for /admin
 python manage.py runserver          # http://localhost:8000
+
+if seed_cars fails then 
+python manage.py showmigrations inventory
+to check for migration status it should say "[  ]" which indicates empty seeding
+then run python
+manage.py makemigrations inventory 
+it act like force migration 
 ```
 
 ## Connect the frontend
